@@ -1,0 +1,33 @@
+# Secrets & Credentials (Zero-Leak)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+*secret*
+*credential*
+service_account*.json
+token.json
+auth.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Personal user workbooks (keep starter templates/ tracked)
+*.xlsx
+!templates/trading_log_blank.xlsx
+!templates/trading_log_demo.xlsx
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+.codegraph/
