@@ -61,7 +61,10 @@ python3 scripts/tracker.py --xlsx my_trading_log.xlsx sync \
      python3 scripts/tracker.py --gsheet "$GOOGLE_SHEET_ID" sync --liquid 2500000 --item "Revive=500@2100" --apply
      ```
 
-### 5. Handing Off to Claude
+### 5. Manual Filling (No Python / No AI Needed)
+Want to fill the spreadsheet by hand in Excel or Google Sheets? Read **[MANUAL_GUIDE.md](MANUAL_GUIDE.md)** for step-by-step instructions and worked examples (and open `templates/trading_log_demo.xlsx` to see a full 5-day example).
+
+### 6. Handing Off to Claude
 - **Claude Code:** Open this repository folder in Claude Code — `CLAUDE.md` and `.claude/skills/trading-log-sync/SKILL.md` load automatically. Just paste your stand screenshots!
 - **Claude Desktop / Claude.ai Projects:** Create a Project, upload `HANDOFF.md` + your `.xlsx` file (and `cos_tracker/` + `scripts/tracker.py`), and paste the Project System Prompt from **Section 6 of `HANDOFF.md`**.
 

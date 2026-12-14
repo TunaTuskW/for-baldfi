@@ -665,7 +665,11 @@ def _build_guide_tab(ws) -> None:
         ("7. Held Inventory", "Tracks off-stand high-value species/materials (Buy Orders & Inv!A5:E18).", "python3 scripts/tracker.py --xlsx my_log.xlsx inv add --name Luminosity --qty 1 --price 800000"),
         ("8. Google Sheets Sync", "Optional live cloud sync using gspread + Google Service Account or OAuth.", "Pass --gsheet <SPREADSHEET_ID> instead of --xlsx <FILE>."),
         ("9. Formula Audit", "Scans every tab for #REF!, #VALUE!, #N/A, #DIV/0!, #NAME?, #ERROR!.", "python3 scripts/tracker.py --xlsx my_log.xlsx audit"),
-        ("10. Formula Protection", "Never overwrite formula columns manually: Slots Col J/I, Buy Orders Col D/G, Stand Sell Col G.", "Always use the CLI subcommands so formulas stay intact."),
+        ("10. Formula Protection", "Never overwrite formula columns manually: Slots Col J/I, Buy Orders Col D/G, Stand Sell Col G.", "Always use the CLI subcommands or edit only white/blue input columns."),
+        ("11. Manual Fill (Step 1)", "Type Liquid Mush in Analytics!C5, add stand rows in Stand Sell Log!A5:F, copy Col G formula down.", "Example: 2026-01-01 | 10:00:00 | Stock 1 | Revive Token | 800 | 2200"),
+        ("12. Manual Fill (Step 2)", "Add summary row in Trading Log!A3:H (H = =Analytics!$C$13) and copy live stand items to Analytics!A38:C60.", "Before Stock 2, Paste Values Only on Stock 1 Col H so history stays frozen."),
+        ("13. Manual Fill (Slots)", "Owned slots go in Slots!A6:I20 (leave Col J formula). When sold, copy to Slots!A25:H + J ('Sold'), clear A:I.", "Example Sold Row: 2026-01-04 | Stock 4 | Turrim | Shimmer, Glowtail | Weight, Health | Ven 5 | 600000 | 950000 | (auto) | Sold"),
+        ("14. Manual Fill (New Day)", "On a new date, Paste Values Only on yesterday's Analytics!B85:C85, then add today's row with =C13 and =C13-Slots!F3.", "See MANUAL_GUIDE.md and templates/trading_log_demo.xlsx for full worked examples."),
     ]
     border = _thin_border()
     for idx, (topic, desc, note) in enumerate(rows, start=3):
